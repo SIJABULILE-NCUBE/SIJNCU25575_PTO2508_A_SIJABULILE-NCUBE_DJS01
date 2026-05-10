@@ -1,0 +1,120 @@
+<!--
+    Podcast App - Main HTML File
+
+    This file serves as the main structure of the Podcast App.
+    It contains the layout for the application including:
+
+    - The navigation/header section
+    - Filter and sorting controls
+    - The podcast grid container
+    - The modal structure for displaying podcast details
+
+    The HTML file links to the external stylesheet and connects
+    the JavaScript entry file using ES Modules.
+
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PODCASTAPP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top bar: brand on the left, search + avatar on the right. -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="PodcastApp home">
+        <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="11" r="1.6" fill="currentColor"/>
+          <path d="M9 11a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7 11a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M5 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M11 14h2l1 8h-4z" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">PODCASTAPP</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="20.5" y1="20.5" x2="16.5" y2="16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="avatar" aria-label="User profile">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="20" fill="#fff"/>
+            <path d="M9 18 C9 9 14 6 20 6 C26 6 31 9 31 18 C29 14 26 13 23 13 C21 13 21 14 20 14 C19 14 19 13 17 13 C14 13 11 14 9 18 Z" fill="#1f2937"/>
+            <path d="M11 19 C11 26 15 30 20 30 C25 30 29 26 29 19" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="16" cy="20" r="0.9" fill="#1f2937"/>
+            <circle cx="24" cy="20" r="0.9" fill="#1f2937"/>
+            <path d="M14 17.5 L18 17.5" stroke="#1f2937" stroke-width="1" stroke-linecap="round"/>
+            <path d="M22 17.5 L26 17.5" stroke="#1f2937" stroke-width="1" stroke-linecap="round"/>
+            <path d="M18 25 Q20 26.4 22 25" stroke="#1f2937" stroke-width="1" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content: filter controls and the responsive podcast grid. -->
+  <main class="app-main">
+    <div class="container">
+      <!-- Filter bar with the two custom dropdowns (genre + sort). -->
+      <div class="filter-bar">
+        <span class="filter-label">Filter by:</span>
+        <div class="filter-controls">
+          <div class="dropdown" id="genreFilter">
+            <button class="dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by genre">
+              <span class="dropdown-label">All Genres</span>
+              <svg class="dropdown-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul class="dropdown-menu" role="listbox" hidden></ul>
+          </div>
+          <div class="dropdown" id="sortFilter">
+            <button class="dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort by">
+              <span class="dropdown-label">Recently Updated</span>
+              <svg class="dropdown-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul class="dropdown-menu" role="listbox" hidden></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid container — cards are injected by views/createGrid.js. -->
+      <section id="podcastGrid" class="podcast-grid" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <!--
+    Detail modal. Hidden by default (aria-hidden="true").
+    components/createModal.js toggles `.is-open` on the wrapper to show
+    it, and writes the podcast-specific markup into #modalBody.
+  -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-dialog" role="document">
+      <header class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Podcast Title</h2>
+        <button id="closeModal" class="modal-close" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Application entry point. ES module so we can use import/export. -->
+  <script type="module" src="src/index.js"></script>
+</body>
+</html>
